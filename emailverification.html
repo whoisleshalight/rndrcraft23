@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="preload" href="./assets/fonts/Safiro-SemiBold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Safiro-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Safiro-Medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="./assets/fonts/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="shortcut icon" href="./assets/img/favicon.ico">
+		<meta name="description" content="Verify your email">
+		<title>Verify your email | RNDRCRAFT</title>
+		<style>
+			html[data-fls-webpreloader-loading] {
+ 			overflow: hidden;
+ 		}
+
+ 		html[data-fls-webpreloader-loading] body {
+ 			overflow: hidden;
+ 		}
+
+ 		html:not(:has(.page--home)) body {
+ 			opacity: 0;
+ 		}
+
+ 		html[data-fls-loaded]:not(:has(.page--home)) body {
+ 			opacity: 1;
+ 		}
+
+ 		html:not([data-fls-loaded]) body {
+ 			overflow-y: hidden;
+ 		}
+
+ 		html:not([data-fls-loaded]) *:not(.webpreloader, .webpreloader *) {
+ 			transition: none !important;
+ 		}
+
+ 		.webpreloader {
+ 			position: fixed;
+ 			top: 0;
+ 			left: 0;
+ 			width: 100vw;
+ 			height: 100vh;
+ 			z-index: 9999;
+ 			display: flex;
+ 			flex-direction: column;
+ 		}
+
+ 		.webpreloader::before {
+ 			content: "";
+ 			position: fixed;
+ 			top: 0;
+ 			left: 0;
+ 			width: 100vw;
+ 			height: 100vh;
+ 			background-color: #000000;
+ 			opacity: 1;
+ 			transition: opacity 850ms ease-in-out;
+
+ 			[data-fls-loaded] & {}
+ 		}
+
+ 		[data-fls-loaded] .webpreloader::before {
+ 			opacity: 0;
+ 			/* visibility: hidden; */
+ 		}
+
+ 		[data-fls-loaded] .webpreloader,
+ 		.webpreloader--loaded {
+ 			visibility: hidden;
+ 			transition: visibility 0s 850ms;
+ 		}
+
+ 		/* .webpreloader--loaded::before { */
+ 		/* opacity: 0; */
+ 		/* } */
+
+ 		.webpreloader .webpreloader__wrapper {
+ 			position: relative;
+ 			z-index: 2;
+ 			flex: 1 1 auto;
+ 			display: flex;
+ 			flex-direction: column;
+ 			background-color: #fff;
+ 			will-change: transform;
+ 			transition: transform 850ms cubic-bezier(0.76, 0, 0.24, 1);
+
+ 			[data-fls-loaded] & {
+ 				transform: translateY(-100%);
+ 			}
+ 		}
+
+ 		.webpreloader--loaded .webpreloader__wrapper {
+ 			/* transform: translateY(-100%); */
+ 		}
+
+ 		.webpreloader__main {
+ 			display: flex;
+ 			flex: 1 1 auto;
+ 			flex-direction: column;
+ 			align-items: center;
+ 			justify-content: center;
+ 		}
+
+ 		.webpreloader__progress {
+ 			position: relative;
+ 			flex: 0 0 8px;
+ 			width: 100%;
+ 			height: 8px;
+ 			overflow: hidden;
+ 			background-color: #000;
+ 		}
+
+ 		.webpreloader__progressFill {
+ 			position: absolute;
+ 			inset: 0;
+ 			display: block;
+ 			background-color: #caf749;
+ 			transform: scaleX(0);
+ 			transform-origin: left center;
+ 			transition: transform 200ms ease-out;
+ 		}
+
+ 		@media (prefers-reduced-motion: reduce) {
+ 			.webpreloader__progressFill {
+ 				transition: none;
+ 			}
+ 		}
+
+ 		.webpreloader__logo {
+ 			display: block;
+ 			width: 16vw;
+ 			max-width: calc(100% - 48px);
+ 			height: auto;
+ 			overflow: visible;
+ 			transition: all 0.4s;
+ 			color: #000;
+ 		}
+
+ 		[data-fls-loaded] .webpreloader__logo {
+ 			transform: translateY(-40px);
+ 			opacity: 0;
+ 		}
+
+ 		.webpreloader__cube {}
+
+ 		.webpreloader__cube .webpreloader__cubePart:nth-child(1) {
+ 			transform: translate(20px, -20px);
+
+
+ 		}
+
+ 		.webpreloader__cube .webpreloader__cubePart:nth-child(2) {
+ 			transform: translate(-20px, 6px);
+
+ 		}
+
+ 		.webpreloader__cube .webpreloader__cubePart:nth-child(3) {}
+
+ 		.webpreloader__cube .webpreloader__cubePart:nth-child(4) {
+ 			transform: translate(-14px, -20px);
+
+
+ 		}
+
+ 		.webpreloader__cube .webpreloader__cubePart:nth-child(5) {
+ 			transform: translate(-8px, 20px);
+
+ 		}
+
+ 		.webpreloader__cube .webpreloader__cubePart:nth-child(6) {
+ 			transform: translate(20px, -8px);
+ 		}
+
+ 		.webpreloader__cube .webpreloader__cubePart:nth-child(7) {
+ 			transform: translate(20px, 20px);
+ 		}
+
+ 		.webpreloader__cube .webpreloader__cubePart {
+ 			opacity: 0;
+ 			transition: all 0.4s linear;
+ 			filter: blur(6px);
+
+ 			.load & {
+ 				opacity: 1;
+ 				transform: translate(0px, 0px);
+ 				filter: blur(0px);
+
+ 			}
+ 		}
+
+ 		.webpreloader__wordmark path:nth-child(1) {
+ 			transition: all 0.4s ease 0.1s;
+ 			transform: translateY(20px);
+
+ 		}
+
+ 		.webpreloader__wordmark path:nth-child(2) {
+ 			transition: all 0.4s ease 0.15s;
+ 			transform: translateY(-20px);
+
+ 		}
+
+ 		.webpreloader__wordmark path:nth-child(3) {
+ 			transition: all 0.4s ease 0.2s;
+ 			transform: translateY(20px);
+
+ 		}
+
+ 		.webpreloader__wordmark path:nth-child(4) {
+ 			transform: translateY(-20px);
+
+ 			transition: all 0.4s ease 0.25s;
+ 		}
+
+ 		.webpreloader__wordmark path:nth-child(5) {
+ 			transform: translateY(20px);
+
+ 			transition: all 0.4s ease 0.3s;
+ 		}
+
+ 		.webpreloader__wordmark path:nth-child(6) {
+ 			transform: translateY(-20px);
+
+ 			transition: all 0.4s ease 0.35s;
+ 		}
+
+ 		.webpreloader__wordmark path:nth-child(7) {
+ 			transition: all 0.4s ease 0.4s;
+ 			transform: translateY(20px);
+
+ 		}
+
+ 		.webpreloader__wordmark path:nth-child(8) {
+ 			transition: all 0.4s ease 0.45s;
+ 			transform: translateY(-20px);
+
+ 		}
+
+ 		.webpreloader__wordmark path:nth-child(9) {
+ 			transition: all 0.4s ease 0.5s;
+ 			transform: translateY(20px);
+
+ 		}
+
+ 		.webpreloader__wordmark path {
+ 			filter: blur(6px);
+ 			opacity: 0;
+
+ 			.load & {
+ 				opacity: 1;
+ 				transform: translate(0px, 0px);
+ 				filter: blur(0px);
+
+ 			}
+
+ 			/* path{ */
+ 			/*  */
+
+ 			/* } */
+ 		}
+
+
+ 		/* @media (prefers-reduced-motion: reduce) {
+ 			.webpreloader--loaded {
+ 				transition-delay: 0s;
+ 			}
+
+ 			.webpreloader--loaded .webpreloader__wrapper,
+ 			.webpreloader--loaded::before {
+ 				transition: none;
+ 			}
+
+ 			.webpreloader__wrapper {
+ 				will-change: auto;
+ 			}
+
+ 		} */
+
+
+ 		@media (max-width: 991.98px) {
+ 			.webpreloader__main svg {
+ 				width: 26vw;
+ 			}
+ 		}
+
+ 		@media (max-width: 575.98px) {
+ 			.webpreloader__main svg {
+ 				width: 50vw;
+ 			}
+ 		}
+		</style>
+		<link rel="modulepreload" crossorigin href="./js/common.min.js?v=1796144416795">
+		<script type="module" crossorigin="" src="./js/main.min.js?v=1796144416795"></script>
+		<script type="module" crossorigin="" src="./js/search.min2.js?v=1796144416795"></script>
+		<link rel="stylesheet" crossorigin="" href="./css/common.min.css?v=1796144416795">
+		<link rel="stylesheet" crossorigin="" href="./css/main.min.css?v=1796144416795">
+		<link rel="stylesheet" crossorigin="" href="./css/search.min2.css?v=1796144416795">
+		<link rel="stylesheet" crossorigin="" href="./css/commerceflow.min.css?v=1796144416795">
+		<link rel="stylesheet" crossorigin="" href="./css/background.min.css?v=1796144416795">
+	</head>
+	<body>
+		<div class="wrapper">
+			<header data-fls-header="" data-fls-header-scroll="" class="header">
+				<div class="header__wrapper">
+					<a href="index.html" class="header__logo">
+						<img src="./assets/img/logo.svg" alt="Logo">
+					</a>
+					<div class="header__box">
+						<div class="header__menu menu">
+							<nav class="menu__body">
+								<ul class="menu__list">
+									<li class="menu__item">
+										<a href="all_mockups.html" class="menu__link">All Mockups</a>
+									</li>
+									<li class="menu__item">
+										<a href="collections.html" class="menu__link">Collections</a>
+									</li>
+									<li class="menu__item">
+										<a href="devices.html" class="menu__link">Devices</a>
+									</li>
+									<li class="menu__item">
+										<a href="" class="menu__link">Branding</a>
+									</li>
+									<li class="menu__item">
+										<a href="" class="menu__link">Out-of-home</a>
+									</li>
+									<li class="menu__item">
+										<a href="" class="menu__link">Posters</a>
+									</li>
+									<li class="menu__item">
+										<a href="" class="menu__link">Free</a>
+									</li>
+								</ul>
+							</nav>
+						</div>
+					</div>
+					<div data-fls-lp="" class="header__actions actions-header">
+						<div data-fls-minicart="" class="mini-cart">
+							<button type="button" data-fls-buttons="" data-mini-cart-toggle="" class="button btn-s cart-btn" aria-label="Your cart" aria-expanded="false" aria-controls="mini-cart-menu-1">
+								<svg aria-hidden="true" width="24" height="24" viewbox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M8 11H24L27 28H5L8 11Z" stroke-width="1.8" stroke-linejoin="round" stroke="black"></path>
+									<path d="M12 13V8C12 6.93913 12.4214 5.92172 13.1716 5.17157C13.9217 4.42143 14.9391 4 16 4C17.0609 4 18.0783 4.42143 18.8284 5.17157C19.5786 5.92172 20 6.93913 20 8V13" stroke-width="1.8" stroke-linecap="round" stroke="black"></path>
+								</svg>
+								<span>6</span>
+							</button>
+							<div data-mini-cart-menu="" class="menu-mini-cart" id="mini-cart-menu-1" role="region" aria-label="Your cart" inert>
+								<div class="menu-mini-cart__header">
+									<span>Your cart</span>
+									<button type="button" data-mini-cart-close="" class="menu-mini-cart__close" aria-label="Close cart">
+										<svg aria-hidden="true" width="35" height="35" viewbox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path d="M19.2158 17.5L27.1231 25.4073C27.4078 25.692 27.4078 26.1537 27.1231 26.4385L26.4385 27.1231C26.1537 27.4078 25.692 27.4078 25.4073 27.1231L17.5 19.2158L9.59271 27.1231C9.30795 27.4078 8.84627 27.4078 8.56151 27.1231L7.87693 26.4385C7.59218 26.1537 7.59218 25.692 7.87693 25.4073L15.7842 17.5L7.87693 9.59271C7.59218 9.30795 7.59218 8.84627 7.87693 8.56151L8.56151 7.87694C8.84627 7.59218 9.30795 7.59218 9.59271 7.87694L17.5 15.7842L25.4073 7.87694C25.692 7.59218 26.1537 7.59218 26.4385 7.87694L27.1231 8.56151C27.4078 8.84627 27.4078 9.30795 27.1231 9.59271L19.2158 17.5Z" fill="black"></path>
+										</svg>
+									</button>
+								</div>
+								<div class="menu-mini-cart__body" aria-busy="false">
+									<p class="uiFeedback" data-cart-feedback="" role="alert" aria-live="polite" hidden></p>
+									<div class="menu-mini-cart__box">
+										<div class="menu-mini-cart__item item-menu-mini-cart">
+											<a href="product-single.html" class="item-menu-mini-cart__image">
+												<img src="./assets/img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80">
+											</a>
+											<div class="item-menu-mini-cart__body">
+												<a href="product-single.html">iPhone 15 Device Mockup</a>
+												<span>Standard license</span>
+											</div>
+											<div class="item-menu-mini-cart__right">
+												<span>$12.00</span>
+												<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+													<svg aria-hidden="true" width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z" fill="black"></path>
+														<path d="M13.3334 5L12.88 3.63962C12.6531 2.95905 12.0162 2.5 11.2988 2.5H8.70135C7.98396 2.5 7.34706 2.95905 7.12021 3.63962L6.66675 5" stroke-width="1.25" stroke-linecap="round" stroke="black"></path>
+													</svg>
+													<span>Remove</span>
+												</button>
+											</div>
+										</div>
+										<div class="menu-mini-cart__item item-menu-mini-cart">
+											<a href="product-single.html" class="item-menu-mini-cart__image">
+												<img src="./assets/img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80">
+											</a>
+											<div class="item-menu-mini-cart__body">
+												<a href="product-single.html">iPhone 15 Device Mockup</a>
+												<span>Standard license</span>
+											</div>
+											<div class="item-menu-mini-cart__right">
+												<span>$12.00</span>
+												<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+													<svg aria-hidden="true" width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z" fill="black"></path>
+														<path d="M13.3334 5L12.88 3.63962C12.6531 2.95905 12.0162 2.5 11.2988 2.5H8.70135C7.98396 2.5 7.34706 2.95905 7.12021 3.63962L6.66675 5" stroke-width="1.25" stroke-linecap="round" stroke="black"></path>
+													</svg>
+													<span>Remove</span>
+												</button>
+											</div>
+										</div>
+										<div class="menu-mini-cart__item item-menu-mini-cart">
+											<a href="product-single.html" class="item-menu-mini-cart__image">
+												<img src="./assets/img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80">
+											</a>
+											<div class="item-menu-mini-cart__body">
+												<a href="product-single.html">iPhone 15 Device Mockup</a>
+												<span>Standard license</span>
+											</div>
+											<div class="item-menu-mini-cart__right">
+												<span>$12.00</span>
+												<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+													<svg aria-hidden="true" width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z" fill="black"></path>
+														<path d="M13.3334 5L12.88 3.63962C12.6531 2.95905 12.0162 2.5 11.2988 2.5H8.70135C7.98396 2.5 7.34706 2.95905 7.12021 3.63962L6.66675 5" stroke-width="1.25" stroke-linecap="round" stroke="black"></path>
+													</svg>
+													<span>Remove</span>
+												</button>
+											</div>
+										</div>
+										<div class="menu-mini-cart__item item-menu-mini-cart">
+											<a href="product-single.html" class="item-menu-mini-cart__image">
+												<img src="./assets/img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80">
+											</a>
+											<div class="item-menu-mini-cart__body">
+												<a href="product-single.html">iPhone 15 Device Mockup</a>
+												<span>Standard license</span>
+											</div>
+											<div class="item-menu-mini-cart__right">
+												<span>$12.00</span>
+												<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+													<svg aria-hidden="true" width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z" fill="black"></path>
+														<path d="M13.3334 5L12.88 3.63962C12.6531 2.95905 12.0162 2.5 11.2988 2.5H8.70135C7.98396 2.5 7.34706 2.95905 7.12021 3.63962L6.66675 5" stroke-width="1.25" stroke-linecap="round" stroke="black"></path>
+													</svg>
+													<span>Remove</span>
+												</button>
+											</div>
+										</div>
+										<div class="menu-mini-cart__item item-menu-mini-cart">
+											<a href="product-single.html" class="item-menu-mini-cart__image">
+												<img src="./assets/img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80">
+											</a>
+											<div class="item-menu-mini-cart__body">
+												<a href="product-single.html">iPhone 15 Device Mockup</a>
+												<span>Standard license</span>
+											</div>
+											<div class="item-menu-mini-cart__right">
+												<span>$12.00</span>
+												<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+													<svg aria-hidden="true" width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z" fill="black"></path>
+														<path d="M13.3334 5L12.88 3.63962C12.6531 2.95905 12.0162 2.5 11.2988 2.5H8.70135C7.98396 2.5 7.34706 2.95905 7.12021 3.63962L6.66675 5" stroke-width="1.25" stroke-linecap="round" stroke="black"></path>
+													</svg>
+													<span>Remove</span>
+												</button>
+											</div>
+										</div>
+										<div class="menu-mini-cart__item item-menu-mini-cart">
+											<a href="product-single.html" class="item-menu-mini-cart__image">
+												<img src="./assets/img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80">
+											</a>
+											<div class="item-menu-mini-cart__body">
+												<a href="product-single.html">iPhone 15 Device Mockup</a>
+												<span>Standard license</span>
+											</div>
+											<div class="item-menu-mini-cart__right">
+												<span>$12.00</span>
+												<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+													<svg aria-hidden="true" width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z" fill="black"></path>
+														<path d="M13.3334 5L12.88 3.63962C12.6531 2.95905 12.0162 2.5 11.2988 2.5H8.70135C7.98396 2.5 7.34706 2.95905 7.12021 3.63962L6.66675 5" stroke-width="1.25" stroke-linecap="round" stroke="black"></path>
+													</svg>
+													<span>Remove</span>
+												</button>
+											</div>
+										</div>
+									</div>
+									<div class="menu-mini-cart__loader">
+										<div class="menu-mini-cart__loadingIndicator" role="status" aria-live="polite">
+											<span class="menu-mini-cart__spinner" aria-hidden="true"></span>
+											<span class="menu-mini-cart__loadingText">Updating cart</span>
+										</div>
+									</div>
+								</div>
+								<div class="menu-mini-cart__footer">
+									<ul>
+										<li>
+											<span>Subtotal</span>
+											<span>$72.00</span>
+										</li>
+										<li>
+											<span>Taxes</span>
+											<span>Calculated at checkout</span>
+										</li>
+									</ul>
+									<a data-fls-accountbutton="" class="accountButton menu-mini-cart__viewCart" href="cartsingle.html">VIEW CART</a>
+								</div>
+							</div>
+						</div>
+						<button data-fls-buttons="" type="button" aria-label="Open search" class="button search-open-btn btn-s">
+							<svg aria-hidden="true" focusable="false" width="32" height="32" viewbox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path fill-rule="evenodd" clip-rule="evenodd" d="M14.6667 5C9.32791 5 5 9.32791 5 14.6667C5 20.0054 9.32791 24.3333 14.6667 24.3333C20.0054 24.3333 24.3333 20.0054 24.3333 14.6667C24.3333 9.32791 20.0054 5 14.6667 5ZM3 14.6667C3 8.22334 8.22334 3 14.6667 3C21.11 3 26.3333 8.22334 26.3333 14.6667C26.3333 21.11 21.11 26.3333 14.6667 26.3333C8.22334 26.3333 3 21.11 3 14.6667Z" fill="currentColor"></path>
+								<path fill-rule="evenodd" clip-rule="evenodd" d="M21.2929 21.9032C21.6834 21.5127 22.3166 21.5127 22.7071 21.9032L29.3738 28.57C29.7643 28.9605 29.7643 29.5937 29.3738 29.9842C28.9832 30.3747 28.3501 30.3747 27.9596 29.9842L21.2929 23.3175C20.9024 22.9269 20.9024 22.2938 21.2929 21.9032Z" fill="currentColor"></path>
+							</svg>
+						</button>
+						<ul class="actions-header__list">
+							<li class="actions-header__item">
+								<a data-fls-buttons="" href="#" class="actions-header__link btn-l">Log In</a>
+							</li>
+							<li class="actions-header__item">
+								<a data-fls-buttons="" href="#" class="actions-header__link btn-xl">
+									<span>Create account</span>
+									<span>-15%</span>
+								</a>
+							</li>
+						</ul>
+						<a data-fls-buttons="" href="#" class="actions-header__account-mobile btn-3l">
+							<svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke-width="1.6" stroke="black"></path>
+								<path d="M4 22V19C4 16.8783 4.84285 14.8434 6.34315 13.3431C7.84344 11.8429 9.87827 11 12 11C14.1217 11 16.1566 11.8429 17.6569 13.3431C19.1571 14.8434 20 16.8783 20 19V22" stroke-width="1.6" stroke="black"></path>
+							</svg>
+							<span>Account</span>
+						</a>
+						<button type="button" data-fls-menu="" aria-label="Open menu" aria-expanded="false" class="menu__icon icon-menu">
+							<span></span>
+						</button>
+					</div>
+				</div>
+			</header>
+			<div class="menub">
+				<div class="menub__box">
+					<div class="menub__body">
+						<nav>
+							<ul>
+								<li>
+									<a href="all_mockups.html">All Mockups</a>
+								</li>
+								<li>
+									<a href="collections.html">Collections</a>
+								</li>
+								<li>
+									<a href="devices.html">Devices</a>
+								</li>
+								<li>
+									<a href="#">Branding</a>
+								</li>
+								<li>
+									<a href="#">Out-of-home</a>
+								</li>
+								<li>
+									<a href="#">Posters</a>
+								</li>
+								<li>
+									<a href="#">Free</a>
+								</li>
+							</ul>
+						</nav>
+						<div class="menub__bottom">
+							<a href="contacts.html">GET IN TOUCH</a>
+						</div>
+					</div>
+					<div class="menub__social">
+						<ul>
+							<li>
+								<a href="#" aria-label="Behance">
+									<svg width="36" height="36" viewbox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M24.8828 16.25C22.625 16.25 22.3125 18.5 22.3125 18.5H27.1094C27.1094 18.5 27.1406 16.25 24.8828 16.25Z" fill="black"></path>
+										<path d="M14 18.5H9.75V22.4062H13.7891C14.3984 22.3906 15.5391 22.2188 15.5391 20.5078C15.5391 18.4766 14 18.5 14 18.5Z" fill="black"></path>
+										<path d="M18 0.5C8.33594 0.5 0.5 8.33594 0.5 18C0.5 27.6641 8.33594 35.5 18 35.5C27.6641 35.5 35.5 27.6641 35.5 18C35.5 8.33594 27.6641 0.5 18 0.5ZM21.6875 11.25H27.7109V13.0469H21.6875V11.25ZM18.6406 20.6875C18.6406 25.1406 14 25 14 25H6.40625V10.3906H14C16.3125 10.3906 18.1328 11.6641 18.1328 14.2812C18.1328 16.8984 15.9062 17.0625 15.9062 17.0625C18.8437 17.0625 18.6406 20.6875 18.6406 20.6875ZM29.9062 20.4453H22.3359C22.3359 23.1562 24.9062 22.9844 24.9062 22.9844C27.3359 22.9844 27.25 21.4141 27.25 21.4141H29.8203C29.8203 25.5859 24.8203 25.2969 24.8203 25.2969C18.8281 25.2969 19.2109 19.7109 19.2109 19.7109C19.2109 19.7109 19.2031 14.1016 24.8203 14.1016C30.7344 14.1094 29.9062 20.4453 29.9062 20.4453Z" fill="black"></path>
+										<path d="M15.0312 14.5078C15.0312 12.9922 14 12.9922 14 12.9922H9.75V16.25H13.7344C14.4219 16.25 15.0312 16.0234 15.0312 14.5078Z" fill="black"></path>
+									</svg>
+								</a>
+							</li>
+							<li>
+								<a href="#" aria-label="Instagram">
+									<svg width="40" height="40" viewbox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M27.2914 5.41641C29.2236 5.42218 31.0751 6.19231 32.4414 7.55861C33.8077 8.92491 34.5778 10.7764 34.5836 12.7086V27.2914C34.5778 29.2236 33.8077 31.0751 32.4414 32.4414C31.0751 33.8077 29.2236 34.5778 27.2914 34.5836H12.7086C10.7764 34.5778 8.92491 33.8077 7.55861 32.4414C6.19231 31.0751 5.42218 29.2236 5.41641 27.2914V12.7086C5.42218 10.7764 6.19231 8.92491 7.55861 7.55861C8.92491 6.19231 10.7764 5.42218 12.7086 5.41641H27.2914ZM27.2914 2.5H12.7086C7.09375 2.5 2.5 7.09375 2.5 12.7086V27.2914C2.5 32.9062 7.09375 37.5 12.7086 37.5H27.2914C32.9062 37.5 37.5 32.9062 37.5 27.2914V12.7086C37.5 7.09375 32.9062 2.5 27.2914 2.5Z" fill="black"></path>
+										<path d="M29.4789 12.7086C29.0463 12.7086 28.6233 12.5803 28.2636 12.3399C27.9039 12.0996 27.6235 11.7579 27.4579 11.3582C27.2924 10.9585 27.249 10.5187 27.3334 10.0943C27.4178 9.67 27.6262 9.28022 27.9321 8.9743C28.238 8.66837 28.6278 8.46003 29.0521 8.37563C29.4765 8.29122 29.9163 8.33454 30.316 8.50011C30.7157 8.66567 31.0574 8.94605 31.2977 9.30578C31.5381 9.66552 31.6664 10.0884 31.6664 10.5211C31.667 10.8085 31.6109 11.0933 31.5012 11.3589C31.3914 11.6246 31.2303 11.866 31.0271 12.0693C30.8238 12.2725 30.5824 12.4336 30.3168 12.5433C30.0511 12.6531 29.7663 12.7092 29.4789 12.7086Z" fill="black"></path>
+										<path d="M20 14.1664C21.1538 14.1664 22.2816 14.5085 23.241 15.1495C24.2003 15.7905 24.948 16.7016 25.3895 17.7676C25.8311 18.8335 25.9466 20.0065 25.7215 21.1381C25.4964 22.2697 24.9408 23.3091 24.125 24.125C23.3091 24.9408 22.2697 25.4964 21.1381 25.7215C20.0065 25.9466 18.8335 25.8311 17.7676 25.3895C16.7016 24.948 15.7905 24.2003 15.1495 23.241C14.5085 22.2816 14.1664 21.1538 14.1664 20C14.1681 18.4533 14.7832 16.9705 15.8769 15.8769C16.9705 14.7832 18.4533 14.1681 20 14.1664ZM20 11.25C18.2694 11.25 16.5777 11.7632 15.1388 12.7246C13.6998 13.6861 12.5783 15.0527 11.9161 16.6515C11.2538 18.2504 11.0805 20.0097 11.4181 21.707C11.7557 23.4044 12.5891 24.9635 13.8128 26.1872C15.0365 27.4109 16.5956 28.2443 18.293 28.5819C19.9903 28.9195 21.7496 28.7462 23.3485 28.0839C24.9473 27.4217 26.3139 26.3002 27.2754 24.8612C28.2368 23.4223 28.75 21.7306 28.75 20C28.75 17.6794 27.8281 15.4538 26.1872 13.8128C24.5462 12.1719 22.3206 11.25 20 11.25Z" fill="black"></path>
+									</svg>
+								</a>
+							</li>
+							<li>
+								<a href="#" aria-label="Twitter">
+									<svg width="38" height="40" viewbox="0 0 38 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path fill-rule="evenodd" clip-rule="evenodd" d="M14.6331 21.0674L1.58398 3.33398H11.9198L19.975 14.2945L28.5806 3.38333H34.273L22.7273 18.0395L36.4173 36.6673H26.1123L17.3903 24.8143L8.0786 36.6345H2.35532L14.6331 21.0674ZM27.6143 33.3816L7.92157 6.61968H10.4166L30.0846 33.3816H27.6143Z" fill="black"></path>
+									</svg>
+								</a>
+							</li>
+							<li>
+								<a href="#" aria-label="Facebook">
+									<svg width="40" height="40" viewbox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path fill-rule="evenodd" clip-rule="evenodd" d="M37.5 20.1055C37.5 10.4414 29.6641 2.60547 20 2.60547C10.3359 2.60547 2.5 10.4414 2.5 20.1055C2.5 28.8398 8.89844 36.0797 17.2656 37.3937V25.1656H12.8211V20.1055H17.2656V16.25C17.2656 11.8648 19.8789 9.44062 23.8758 9.44062C25.7906 9.44062 27.7938 9.78281 27.7938 9.78281V14.0898H25.5859C23.4133 14.0898 22.7336 15.4383 22.7336 16.8242V20.1055H27.5867L26.8117 25.1656H22.7344V37.3953C31.1016 36.082 37.5 28.8422 37.5 20.1055Z" fill="black"></path>
+									</svg>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<section data-fls-commerceflow="" data-fls-background="" class="commerceFlow _background" aria-labelledby="verification-title">
+				<div class="commerceFlow__container">
+					<div class="commerceFlow__result">
+						<span class="commerceFlow__symbol" aria-hidden="true">↗</span>
+						<p class="commerceFlow__eyebrow">One more step</p>
+						<h1 class="commerceFlow__title" id="verification-title">Check your inbox</h1>
+						<p class="commerceFlow__intro">
+							We've sent a verification link to
+							<strong data-verification-email="">hello@example.com</strong>
+							. Open the email and follow the link to activate your account.
+						</p>
+						<div class="commerceFlow__panel">
+							<h2 class="commerceFlow__panelTitle">Didn't get the email?</h2>
+							<p class="commerceFlow__intro">
+								Check your spam folder and make sure your email address is correct. You can request a new link below.
+							</p>
+							<form data-fls-form="" data-ui-preview-form="" data-verification-resend-form="" method="post" action="#">
+								<div class="commerceFlow__actions">
+									<button type="submit" data-fls-buttons="" class="btn-m">Resend email</button>
+									<a data-fls-buttons="" class="_btn-buy" href="login.html">Back to login</a>
+								</div>
+								<p class="uiFeedback commerceFlow__feedback" data-form-feedback="" role="status" hidden></p>
+							</form>
+						</div>
+						<p class="commerceFlow__note">
+							Already verified?
+							<a href="login.html">Sign in to your account</a>
+						</p>
+					</div>
+				</div>
+			</section>
+			<footer data-fls-footer="" class="footer">
+				<div class="footer__top top-footer">
+					<div class="top-footer__container">
+						<a href="index.html" class="top-footer__logo">
+							<img src="./assets/img/logo-white.svg" alt="rndrcraft">
+						</a>
+						<p class="top-footer__info">
+							Explore trending categories on RNDRCRAFT
+							<br>
+							Check what’s popular on RNDRCRAFT and make your project look trendy and professional.
+						</p>
+					</div>
+				</div>
+				<div class="footer__body">
+					<div class="footer__wrapper __container">
+						<div class="footer__navigations">
+							<nav>
+								<ul>
+									<li>
+										<a href="all_mockups.html">All Mockups</a>
+									</li>
+									<li>
+										<a href="collections.html">Collections</a>
+									</li>
+									<li>
+										<a href="#">Free</a>
+									</li>
+								</ul>
+							</nav>
+							<nav>
+								<ul>
+									<li>
+										<a href="devices.html">Devices</a>
+									</li>
+									<li>
+										<a href="#">Branding</a>
+									</li>
+									<li>
+										<a href="#">Out-of-home</a>
+									</li>
+									<li>
+										<a href="#">Posters</a>
+									</li>
+									<li>
+										<a href="#">UX/UI templates</a>
+									</li>
+									<li>
+										<a href="#">Graphic design templates</a>
+									</li>
+								</ul>
+							</nav>
+							<nav>
+								<ul>
+									<li>
+										<a href="#">Company</a>
+									</li>
+									<li>
+										<a href="contacts.html">Contacts</a>
+									</li>
+									<li>
+										<a href="search.html">Search</a>
+									</li>
+									<li>
+										<a href="#">My account</a>
+									</li>
+								</ul>
+							</nav>
+							<nav>
+								<ul>
+									<li>
+										<a href="documents-template.html#tab-0-0">Terms of use</a>
+									</li>
+									<li>
+										<a href="documents-template.html#tab-0-1">License agreement</a>
+									</li>
+									<li>
+										<a href="documents-template.html#tab-0-2">Privacy policy</a>
+									</li>
+									<li>
+										<a href="documents-template.html#tab-0-3">Copyright information</a>
+									</li>
+								</ul>
+							</nav>
+						</div>
+						<div class="footer__social social-footer">
+							<div class="social-footer__box">
+								<div class="social-footer__title">Social media</div>
+								<ul data-fls-social-links="" class="_social-list social-footer__list">
+									<li class="social-footer__item">
+										<a href="#" aria-label="Behance" class="social-footer__link">
+											<svg aria-hidden="true" focusable="false" width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M32.2594 21.9C29.55 21.9 29.175 24.6 29.175 24.6H34.9313C34.9313 24.6 34.9688 21.9 32.2594 21.9Z" fill="currentColor"></path>
+												<path d="M19.2 24.6H14.1V29.2875H18.9469C19.6781 29.2687 21.0469 29.0625 21.0469 27.0094C21.0469 24.5719 19.2 24.6 19.2 24.6Z" fill="currentColor"></path>
+												<path d="M24 3C12.4031 3 3 12.4031 3 24C3 35.5969 12.4031 45 24 45C35.5969 45 45 35.5969 45 24C45 12.4031 35.5969 3 24 3ZM28.425 15.9H35.6531V18.0563H28.425V15.9ZM24.7688 27.225C24.7688 32.5687 19.2 32.4 19.2 32.4H10.0875V14.8688H19.2C21.975 14.8688 24.1594 16.3969 24.1594 19.5375C24.1594 22.6781 21.4875 22.875 21.4875 22.875C25.0125 22.875 24.7688 27.225 24.7688 27.225ZM38.2875 26.9344H29.2031C29.2031 30.1875 32.2875 29.9812 32.2875 29.9812C35.2031 29.9812 35.1 28.0969 35.1 28.0969H38.1844C38.1844 33.1031 32.1844 32.7562 32.1844 32.7562C24.9937 32.7562 25.4531 26.0531 25.4531 26.0531C25.4531 26.0531 25.4437 19.3219 32.1844 19.3219C39.2812 19.3313 38.2875 26.9344 38.2875 26.9344Z" fill="currentColor"></path>
+												<path d="M20.4375 19.8094C20.4375 17.9906 19.2 17.9906 19.2 17.9906H14.1V21.9H18.8812C19.7062 21.9 20.4375 21.6281 20.4375 19.8094Z" fill="currentColor"></path>
+											</svg>
+										</a>
+									</li>
+									<li class="social-footer__item">
+										<a href="#" aria-label="Instagram" class="social-footer__link">
+											<svg aria-hidden="true" focusable="false" width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path d="M32.7497 6.49969C35.0684 6.50661 37.2901 7.43077 38.9297 9.07034C40.5692 10.7099 41.4934 12.9316 41.5003 15.2503V32.7497C41.4934 35.0684 40.5692 37.2901 38.9297 38.9297C37.2901 40.5692 35.0684 41.4934 32.7497 41.5003H15.2503C12.9316 41.4934 10.7099 40.5692 9.07034 38.9297C7.43077 37.2901 6.50661 35.0684 6.49969 32.7497V15.2503C6.50661 12.9316 7.43077 10.7099 9.07034 9.07034C10.7099 7.43077 12.9316 6.50661 15.2503 6.49969H32.7497ZM32.7497 3H15.2503C8.5125 3 3 8.5125 3 15.2503V32.7497C3 39.4875 8.5125 45 15.2503 45H32.7497C39.4875 45 45 39.4875 45 32.7497V15.2503C45 8.5125 39.4875 3 32.7497 3Z" fill="currentColor"></path>
+												<path d="M35.3747 15.2503C34.8555 15.2503 34.348 15.0964 33.9163 14.8079C33.4846 14.5195 33.1482 14.1095 32.9495 13.6299C32.7508 13.1502 32.6988 12.6224 32.8001 12.1132C32.9014 11.604 33.1514 11.1363 33.5185 10.7692C33.8856 10.402 34.3534 10.152 34.8626 10.0508C35.3718 9.94947 35.8996 10.0014 36.3792 10.2001C36.8589 10.3988 37.2689 10.7353 37.5573 11.1669C37.8457 11.5986 37.9997 12.1061 37.9997 12.6253C38.0004 12.9702 37.933 13.3119 37.8014 13.6307C37.6697 13.9495 37.4764 14.2392 37.2325 14.4831C36.9886 14.727 36.6989 14.9204 36.3801 15.052C36.0613 15.1837 35.7196 15.2511 35.3747 15.2503Z" fill="currentColor"></path>
+												<path d="M24 16.9997C25.3845 16.9997 26.738 17.4102 27.8892 18.1795C29.0404 18.9487 29.9376 20.042 30.4674 21.3211C30.9973 22.6002 31.1359 24.0078 30.8658 25.3657C30.5957 26.7236 29.929 27.971 28.95 28.95C27.971 29.929 26.7236 30.5957 25.3657 30.8658C24.0078 31.1359 22.6002 30.9973 21.3211 30.4674C20.042 29.9376 18.9487 29.0404 18.1795 27.8892C17.4102 26.738 16.9997 25.3845 16.9997 24C17.0017 22.144 17.7398 20.3646 19.0522 19.0522C20.3646 17.7398 22.144 17.0017 24 16.9997ZM24 13.5C21.9233 13.5 19.8932 14.1158 18.1665 15.2696C16.4398 16.4233 15.094 18.0632 14.2993 19.9818C13.5045 21.9004 13.2966 24.0116 13.7018 26.0485C14.1069 28.0853 15.1069 29.9562 16.5754 31.4246C18.0438 32.8931 19.9148 33.8931 21.9516 34.2982C23.9884 34.7034 26.0996 34.4955 28.0182 33.7007C29.9368 32.906 31.5767 31.5602 32.7304 29.8335C33.8842 28.1068 34.5 26.0767 34.5 24C34.5 21.2152 33.3938 18.5445 31.4246 16.5754C29.4555 14.6062 26.7848 13.5 24 13.5Z" fill="currentColor"></path>
+											</svg>
+										</a>
+									</li>
+									<li class="social-footer__item">
+										<a href="#" aria-label="Twitter" class="social-footer__link">
+											<svg aria-hidden="true" focusable="false" width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path fill-rule="evenodd" clip-rule="evenodd" d="M18.9847 25.1521L4 6H15.8689L25.1188 17.8373L35.0009 6.0533H41.5376L28.2794 21.882L44 42H32.1665L22.1508 29.1987L11.4579 41.9645H4.88574L18.9847 25.1521ZM33.8913 38.4515L11.2776 9.54855H14.1428L36.728 38.4515H33.8913Z" fill="currentColor"></path>
+											</svg>
+										</a>
+									</li>
+									<li class="social-footer__item">
+										<a href="#" aria-label="Facebook" class="social-footer__link">
+											<svg aria-hidden="true" focusable="false" width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<path fill-rule="evenodd" clip-rule="evenodd" d="M45 24.127C45 12.5301 35.5969 3.12695 24 3.12695C12.4031 3.12695 3 12.5301 3 24.127C3 34.6082 10.6781 43.296 20.7188 44.8729V30.1991H15.3853V24.127H20.7188V19.5004C20.7188 14.2382 23.8547 11.3291 28.6509 11.3291C30.9487 11.3291 33.3525 11.7398 33.3525 11.7398V16.9082H30.7031C28.0959 16.9082 27.2803 18.5263 27.2803 20.1895V24.127H33.1041L32.1741 30.1991H27.2812V44.8748C37.3219 43.2988 45 34.611 45 24.127Z" fill="currentColor"></path>
+											</svg>
+										</a>
+									</li>
+								</ul>
+								<div class="social-footer__actions">
+									<a href="#" class="_footer-social-create-btn">
+										<span>Create account</span>
+										<span>-15%</span>
+									</a>
+									<a href="contacts.html" class="social-footer__action">GET IN TOUCH</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="top-footer__copyright">
+					<div class="top-footer__copyright-box __container">
+						<svg viewbox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M15.5508 5.91097L21.3775 3.66828C22.0094 3.42507 22.017 2.54952 21.3882 2.29689L15.816 0.0562263C15.2764 -0.160766 14.7013 0.281532 14.7867 0.847929L15.5508 5.91097ZM9.16893 9.59689C9.14987 9.47037 9.09768 9.35087 9.01747 9.2501C8.93726 9.14932 8.83178 9.07073 8.71135 9.022L1.03929 5.91947C0.499334 5.70118 -0.0769231 6.14348 0.00846202 6.71061L1.87433 19.0807C1.89075 19.1896 1.93177 19.2936 1.99441 19.385C2.05704 19.4764 2.1397 19.5529 2.23633 19.6089C2.33296 19.6648 2.44111 19.6989 2.55286 19.7085C2.66462 19.7181 2.77715 19.703 2.88222 19.6644L10.2778 16.946L9.16893 9.59689ZM15.6804 14.3362L15.6712 14.276C15.6712 14.2751 15.6712 14.2742 15.6712 14.2732L14.6424 7.45061L10.8005 8.86281C10.6392 8.92205 10.5036 9.03379 10.4161 9.17938C10.3287 9.32497 10.2947 9.49561 10.3199 9.66282L10.329 9.72284C10.329 9.72376 10.329 9.72487 10.329 9.7258L11.3577 16.5484L15.1997 15.136C15.3609 15.0768 15.4966 14.9651 15.5841 14.8196C15.6715 14.674 15.7055 14.5034 15.6804 14.3362ZM2.26421 5.21604L9.34328 8.0785C9.52268 8.15102 9.72368 8.15267 9.9043 8.08312L14.4726 6.32519L13.614 0.631676C13.5976 0.522697 13.5566 0.418709 13.4939 0.327323C13.4312 0.235937 13.3486 0.159471 13.2519 0.103522C13.1553 0.0475729 13.0471 0.0135595 12.9353 0.00397097C12.8236 -0.00561758 12.711 0.00945731 12.606 0.0481017L2.28678 3.84225C1.64676 4.0766 1.6321 4.96045 2.26421 5.21604ZM10.4493 18.0879L4.62189 20.3306C3.98997 20.5738 3.98244 21.4493 4.61117 21.7019L10.1834 23.9426C10.723 24.1596 11.2981 23.7173 11.2127 23.1509L10.4493 18.0879ZM25.9915 17.2893L24.1266 4.91927C24.1101 4.81031 24.0691 4.70634 24.0064 4.61498C23.9438 4.52361 23.8611 4.44716 23.7645 4.39121C23.6679 4.33527 23.5597 4.30124 23.448 4.29163C23.3363 4.28203 23.2237 4.29708 23.1187 4.33569L15.7231 7.05411L16.831 14.4029C16.8501 14.5294 16.9023 14.6489 16.9826 14.7497C17.0628 14.8505 17.1683 14.9291 17.2888 14.9778L24.9609 18.0803C25.5008 18.2982 26.0771 17.8557 25.9915 17.2893ZM23.7359 18.7835L16.6567 15.9211C16.4773 15.8485 16.2763 15.8468 16.0957 15.9163L11.5276 17.6744L12.3861 23.3694C12.4025 23.4783 12.4436 23.5823 12.5062 23.6737C12.5688 23.7651 12.6515 23.8416 12.7481 23.8976C12.8447 23.9535 12.9529 23.9876 13.0646 23.9972C13.1764 24.0068 13.2889 23.9917 13.394 23.9531L23.7132 20.159C24.3534 19.9222 24.3679 19.0384 23.7359 18.7828V18.7835Z" fill="white"></path>
+						</svg>
+						<p>All rights reserved | rndrcraft 2024</p>
+					</div>
+				</div>
+			</footer>
+		</div>
+		<!-- _search-load -->
+		<div data-fls-search="" data-list-root="live-search" role="dialog" aria-modal="true" aria-label="Search" class="search _search-obj">
+			<div class="search__wrapper">
+				<form action="search.html" method="get" class="search__form form-search">
+					<input data-fls-input="" autocomplete="off" type="text" name="s" placeholder="Type to search" class="input">
+					<button data-fls-buttons="" type="button" aria-label="Close search" class="button btn-2s search-close-btn">
+						<svg aria-hidden="true" focusable="false" width="16" height="16" viewbox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path fill-rule="evenodd" clip-rule="evenodd" d="M9.59084 10.6509C9.88374 10.9438 10.3586 10.9438 10.6515 10.6509C10.9444 10.358 10.9444 9.88313 10.6515 9.59024L9.06074 7.99948L10.6514 6.40883C10.9443 6.11593 10.9443 5.64106 10.6514 5.34817C10.3585 5.05527 9.88362 5.05527 9.59073 5.34817L8.00008 6.93882L6.40886 5.3476C6.11597 5.05471 5.64109 5.05471 5.3482 5.3476C5.05531 5.64049 5.05531 6.11537 5.3482 6.40826L6.93942 7.99948L5.34809 9.59081C5.05519 9.8837 5.05519 10.3586 5.34809 10.6515C5.64098 10.9444 6.11585 10.9444 6.40875 10.6515L8.00008 9.06014L9.59084 10.6509Z" fill="currentColor"></path>
+						</svg>
+					</button>
+				</form>
+				<div class="search__result result-search" data-list-content="">
+					<div class="result-search__item item-search-result">
+						<div class="item-search-result__picture">
+							<img class="ibg" src="./assets/img/search/01.jpg" alt="Image">
+						</div>
+						<a href="#" class="item-search-result__title">Business Card Mockup - Col 01</a>
+						<div class="item-search-result__action">
+							<a data-fls-buttons="" class="_btn-buy" href="#">
+								<span>BUY</span>
+								<span>$4</span>
+							</a>
+						</div>
+					</div>
+					<div class="result-search__item item-search-result">
+						<div class="item-search-result__picture">
+							<img class="ibg" src="./assets/img/search/01.jpg" alt="Image">
+						</div>
+						<a href="#" class="item-search-result__title">Business Card Mockup - Col 01</a>
+						<div class="item-search-result__action">
+							<a data-fls-buttons="" class="_btn-buy" href="#">
+								<span>BUY</span>
+								<span>$4</span>
+							</a>
+						</div>
+					</div>
+					<div class="result-search__item item-search-result">
+						<div class="item-search-result__picture">
+							<img class="ibg" src="./assets/img/search/01.jpg" alt="Image">
+						</div>
+						<a href="#" class="item-search-result__title">Business Card Mockup - Col 01</a>
+						<div class="item-search-result__action">
+							<a data-fls-buttons="" class="_btn-buy" href="#">
+								<span>BUY</span>
+								<span>$4</span>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="search__action" data-list-content="">
+					<a class="search__all-results-link" href="#">+32 results</a>
+				</div>
+				<div class="listState" data-list-feedback="" role="status" aria-live="polite" aria-atomic="true" hidden>
+					<span class="listState__symbol" aria-hidden="true">↗</span>
+					<div class="listState__copy">
+						<h3 class="listState__title" data-list-title="">No results found</h3>
+						<p class="listState__message" data-list-message="">Try a different search or change your filters.</p>
+					</div>
+					<button data-fls-buttons="" class="_btn-buy listState__retry" type="button" data-list-retry="" hidden>Try again</button>
+				</div>
+				<p class="listEnd" data-list-end="" role="status" hidden>You're all caught up. You've reached the end of this list.</p>
+			</div>
+		</div>
+	</body>
+</html>

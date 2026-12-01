@@ -1,0 +1,1 @@
+.top-section__title:not(:last-child){margin-bottom:.5rem}.top-section__info{line-height:120%;max-width:55rem}@media (min-width:20em){.top-section__info{font-size:.75rem}}@media (min-width:61.99875em){.top-section__info{font-size:1rem}}@media (min-width:119.99875em){.top-section__info{font-size:1.5rem}}
