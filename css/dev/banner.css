@@ -36,6 +36,12 @@
   -webkit-backdrop-filter: blur(2.75rem);
   background-color: rgba(0, 0, 0, 0.45);
 }
+.form-subscribe .form__status {
+  margin-top: 0.5rem;
+  color: #fff;
+  font-size: 0.875rem;
+  text-align: center;
+}
 .form-subscribe .accountField__label {
   font-weight: 600;
 }

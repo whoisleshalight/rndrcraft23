@@ -36,8 +36,13 @@
   font-size: 0.875rem;
 }
 .orderDetails .commerceFlow__actions {
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
   margin-top: 1.5rem;
+}
+.orderDetails .commerceFlow__actions .accountButton {
+  width: 100%;
 }
 .orderDetails .commerceFlow__actions .orderDetails__back {
   margin-bottom: 0;

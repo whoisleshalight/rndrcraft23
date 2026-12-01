@@ -180,8 +180,9 @@ dialog .accountButton {
   background: rgba(255, 255, 255, 0.78);
 }
 .listState__symbol {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 4rem;
   width: 4rem;
   height: 4rem;
@@ -189,10 +190,17 @@ dialog .accountButton {
   border-radius: 1.25rem;
   background: #caf749;
   font-size: 2.25rem;
+  line-height: 1;
 }
 .listState__copy {
   flex: 1 1 13.75rem;
   min-width: 0;
+}
+.listState__icon {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  transform: rotate(-45deg);
 }
 .listState__title {
   font-size: clamp(1.375rem, 2vw, 1.875rem);
@@ -221,6 +229,9 @@ dialog .accountButton {
   border-radius: 50%;
   animation: uiStateSpin 0.75s linear infinite;
 }
+.listState[data-state=loading] .listState__icon {
+  display: none;
+}
 
 .listEnd {
   margin-top: 1.75rem;
@@ -242,7 +253,6 @@ dialog .accountButton {
   background: #caf749;
   color: #111;
 }
-
 [data-list-root] [data-list-content][hidden],
 [data-list-root] [data-list-summary][hidden],
 [data-list-root] [data-list-pagination][hidden],
@@ -259,7 +269,10 @@ dialog .accountButton {
   opacity: 0.4;
 }
 
-.accountButton, .btn-2l, .btn-m, ._btn-buy {
+.accountButton,
+.btn-2l,
+.btn-m,
+._btn-buy {
   position: relative;
 }
 
@@ -305,6 +318,22 @@ dialog .accountButton {
     width: 100%;
     padding-inline: 1.5rem;
     font-size: 1rem;
+  }
+  .listState {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    text-align: center;
+  }
+  .listState__symbol {
+    justify-self: center;
+  }
+  .listState__message {
+    max-width: none;
+  }
+  .listState__retry {
+    justify-content: center;
+    width: 100%;
   }
 }
 

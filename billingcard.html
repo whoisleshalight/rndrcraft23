@@ -292,23 +292,23 @@
  			}
  		}
 		</style>
-		<link rel="modulepreload" crossorigin href="./js/common.min.js?v=1796145054730">
-		<script type="module" crossorigin="" src="./js/main.min.js?v=1796145054730"></script>
-		<script type="module" crossorigin="" src="./js/select.min.js?v=1796145054730"></script>
-		<script type="module" crossorigin="" src="./js/countries.min.js?v=1796145054730"></script>
-		<script type="module" crossorigin="" src="./js/search.min2.js?v=1796145054730"></script>
-		<script type="module" crossorigin="" src="./js/billingsection.min.js?v=1796145054730"></script>
-		<script type="module" crossorigin="" src="./js/accountheading.min.js?v=1796145054730"></script>
-		<script type="module" crossorigin="" src="./js/accountfield.min.js?v=1796145054730"></script>
-		<link rel="stylesheet" crossorigin="" href="./css/common.min.css?v=1796145054730">
-		<link rel="stylesheet" crossorigin="" href="./css/main.min.css?v=1796145054730">
-		<link rel="stylesheet" crossorigin="" href="./css/select.min.css?v=1796145054730">
-		<link rel="stylesheet" crossorigin="" href="./css/search.min2.css?v=1796145054730">
-		<link rel="stylesheet" crossorigin="" href="./css/billingsection.min.css?v=1796145054730">
-		<link rel="stylesheet" crossorigin="" href="./css/accountform.min.css?v=1796145054730">
-		<link rel="stylesheet" crossorigin="" href="./css/accountheading.min.css?v=1796145054730">
-		<link rel="stylesheet" crossorigin="" href="./css/accountfield.min.css?v=1796145054730">
-		<link rel="stylesheet" crossorigin="" href="./css/background.min.css?v=1796145054730">
+		<link rel="modulepreload" crossorigin href="./js/common.min.js?v=1796148636088">
+		<script type="module" crossorigin="" src="./js/main.min.js?v=1796148636088"></script>
+		<script type="module" crossorigin="" src="./js/select.min.js?v=1796148636088"></script>
+		<script type="module" crossorigin="" src="./js/countries.min.js?v=1796148636088"></script>
+		<script type="module" crossorigin="" src="./js/search.min2.js?v=1796148636088"></script>
+		<script type="module" crossorigin="" src="./js/billingsection.min.js?v=1796148636088"></script>
+		<script type="module" crossorigin="" src="./js/accountheading.min.js?v=1796148636088"></script>
+		<script type="module" crossorigin="" src="./js/accountfield.min.js?v=1796148636088"></script>
+		<link rel="stylesheet" crossorigin="" href="./css/common.min.css?v=1796148636088">
+		<link rel="stylesheet" crossorigin="" href="./css/main.min.css?v=1796148636088">
+		<link rel="stylesheet" crossorigin="" href="./css/select.min.css?v=1796148636088">
+		<link rel="stylesheet" crossorigin="" href="./css/search.min2.css?v=1796148636088">
+		<link rel="stylesheet" crossorigin="" href="./css/billingsection.min.css?v=1796148636088">
+		<link rel="stylesheet" crossorigin="" href="./css/accountform.min.css?v=1796148636088">
+		<link rel="stylesheet" crossorigin="" href="./css/accountheading.min.css?v=1796148636088">
+		<link rel="stylesheet" crossorigin="" href="./css/accountfield.min.css?v=1796148636088">
+		<link rel="stylesheet" crossorigin="" href="./css/background.min.css?v=1796148636088">
 	</head>
 	<body>
 		<div class="wrapper">
@@ -666,16 +666,25 @@
 												</a>
 											</li>
 											<li class="dashboard-nav__logout">
-												<button class="dashboard-nav__link" type="button" title="You are viewing a preview account">
+												<a class="dashboard-nav__link" href="login.html" data-account-logout="" aria-haspopup="dialog" aria-controls="billing-navigation-logout-dialog">
 													<span class="dashboard-nav__icon" aria-hidden="true">
 														<img src="./assets/img/dashboard/logout.svg" alt="">
 													</span>
 													<span>Log out</span>
-												</button>
+												</a>
 											</li>
 										</ul>
 									</div>
 								</nav>
+								<dialog class="confirmationModal" id="billing-navigation-logout-dialog" data-account-logout-dialog="" aria-labelledby="billing-navigation-logout-title" aria-describedby="billing-navigation-logout-description">
+									<h2 class="confirmationModal__title" id="billing-navigation-logout-title">Log out?</h2>
+									<p class="confirmationModal__description" id="billing-navigation-logout-description" data-confirmation-description="">Are you sure you want to log out of your account?</p>
+									<p class="uiFeedback confirmationModal__feedback" data-confirmation-feedback="" role="alert" aria-live="polite" hidden></p>
+									<div class="confirmationModal__actions">
+										<button class="accountButton confirmationModal__button accountButton--secondary" type="button" data-confirmation-cancel="" autofocus>Cancel</button>
+										<button class="accountButton confirmationModal__button" type="button" data-confirmation-confirm="">Log out</button>
+									</div>
+								</dialog>
 							</aside>
 							<div class="accountLayout__main billingsection__main">
 								<div class="billingsection__heading">
@@ -1081,7 +1090,9 @@
 					<a class="search__all-results-link" href="#">+32 results</a>
 				</div>
 				<div class="listState" data-list-feedback="" role="status" aria-live="polite" aria-atomic="true" hidden>
-					<span class="listState__symbol" aria-hidden="true">↗</span>
+					<span class="listState__symbol" aria-hidden="true">
+						<img class="listState__icon" src="./assets/img/icons/arrow-big.svg" width="32" height="32" alt="">
+					</span>
 					<div class="listState__copy">
 						<h3 class="listState__title" data-list-title="">No results found</h3>
 						<p class="listState__message" data-list-message="">Try a different search or change your filters.</p>
